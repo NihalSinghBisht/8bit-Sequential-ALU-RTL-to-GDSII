@@ -1,0 +1,31 @@
+{
+    "DESIGN_NAME": "alu_top",
+
+    "VERILOG_FILES": [
+        "dir::../../rtl/datapath/alu_addsub.v",
+        "dir::../../rtl/datapath/alu_logic.v",
+        "dir::../../rtl/datapath/alu_shifter.v",
+        "dir::../../rtl/datapath/alu_muldiv.v",
+        "dir::../../rtl/flags/alu_flags.v",
+        "dir::../../rtl/control/alu_control.v",
+        "dir::../../rtl/datapath/alu_datapath.v",
+        "dir::../../rtl/top/alu_top.v"
+    ],
+    "VERILOG_INCLUDE_DIRS": ["dir::../../rtl/include"],
+
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 10,
+    "PNR_SDC_FILE": "dir::../../constraints/alu.sdc",
+    "SIGNOFF_SDC_FILE": "dir::../../constraints/alu.sdc",
+
+    "FP_CORE_UTIL": 40,
+    "PL_TARGET_DENSITY_PCT": 50,
+
+    "PDN_VOFFSET": 5,
+    "PDN_HOFFSET": 5,
+    "PDN_VWIDTH": 2,
+    "PDN_HWIDTH": 2,
+    "PDN_VPITCH": 30,
+    "PDN_HPITCH": 30,
+    "PDN_SKIPTRIM": true
+}

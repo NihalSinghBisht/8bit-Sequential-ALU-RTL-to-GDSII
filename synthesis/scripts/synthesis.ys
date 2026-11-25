@@ -1,0 +1,25 @@
+#=============================================================================
+# synthesis.ys : GENERIC (technology-independent) synthesis with Yosys
+#
+# Run from the repository root:
+#     yosys -s synthesis/scripts/synthesis.ys
+#
+# Use this to check that the RTL synthesizes cleanly and to see the generic
+# cell count. For a netlist mapped to SkyWater sky130 standard cells use
+# synthesis/scripts/run_synth.sh instead.
+#=============================================================================
+read_verilog -Irtl/include rtl/datapath/alu_addsub.v
+read_verilog -Irtl/include rtl/datapath/alu_logic.v
+read_verilog -Irtl/include rtl/datapath/alu_shifter.v
+read_verilog -Irtl/include rtl/datapath/alu_muldiv.v
+read_verilog -Irtl/include rtl/flags/alu_flags.v
+read_verilog -Irtl/include rtl/control/alu_control.v
+read_verilog -Irtl/include rtl/datapath/alu_datapath.v
+read_verilog -Irtl/include rtl/top/alu_top.v
+
+hierarchy -check -top alu_top
+synth -top alu_top            # proc, opt, fsm, memory, techmap, abc (generic gates)
+check -assert                 # fail on latches / multiple drivers / loops
+
+tee -o synthesis/reports/generic_stat.rpt stat
+write_verilog -noattr synthesis/netlist/alu_top_generic.v

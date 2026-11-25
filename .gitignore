@@ -1,0 +1,21 @@
+# build / simulation outputs
+build/
+obj_dir/
+sim/iverilog/build/
+*.vvp
+*.vcd
+*.fst
+*.log
+!physical_design/reports/*.log
+*.jou
+*.pb
+.Xil/
+xsim.dir/
+
+# LibreLane run directories (large; final views are copied out by run_flow.sh)
+physical_design/config/runs/
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
