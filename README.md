@@ -130,12 +130,6 @@ Full breakdown: [`docs/physical_design/physical_design_results.md`](docs/physica
 | DRC / LVS / antenna | Magic, KLayout, Netgen | ✅ 0 / match / 0 |
 | GDSII | Magic / KLayout | ✅ `physical_design/gds/alu_top.gds` |
 
-## Verification
-
-All four testbenches pass (`scripts/run_all_tests.sh --quick`):
-
-<p align="center"><img src="docs/images/sim_pass_terminal.png" width="620" alt="All testbenches passing"></p>
-
 ## Waveforms
 
 Generated from `sim/waveforms/tb_alu_top.vcd`.
