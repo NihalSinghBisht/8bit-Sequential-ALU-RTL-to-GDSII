@@ -1,6 +1,5 @@
 # 8-bit Sequential ALU — RTL to GDSII
 
-
 An 8-bit multi-cycle ALU in Verilog-2001, verified with self-checking testbenches and implemented from RTL to GDSII on the **SkyWater SKY130** open PDK using an open-source flow (Icarus · Verilator · Yosys · OpenSTA · LibreLane/OpenROAD · Magic · KLayout · Netgen).
 
 **Design in one line:** 18 instructions (arithmetic, logic, shift/rotate), an iterative shift-and-add multiplier and restoring divider sharing a **single 8-bit adder**, a 5-state FSM, a `start / busy / done` handshake and Z/C/N/V/DBZ flags.
