@@ -74,5 +74,6 @@ reports in `physical_design/reports/`. Re-run with `physical_design/scripts/run_
 
 ![Final GDS rendered by KLayout](../images/layout_klayout.png)
 
-More screenshots (floorplan, placement, CTS, routing, zoomed cells) go in `docs/images/`;
-see [`docs/images/README.md`](../images/README.md) for the list.
+| Floorplan + power grid | Placement | Clock tree | Routing |
+|---|---|---|---|
+| ![](../images/floorplan.png) | ![](../images/placement.png) | ![](../images/cts.png) | ![](../images/routing.png) |

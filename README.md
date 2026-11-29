@@ -130,20 +130,41 @@ Full breakdown: [`docs/physical_design/physical_design_results.md`](docs/physica
 | DRC / LVS / antenna | Magic, KLayout, Netgen | ✅ 0 / match / 0 |
 | GDSII | Magic / KLayout | ✅ `physical_design/gds/alu_top.gds` |
 
+## Verification
+
+All four testbenches pass (`scripts/run_all_tests.sh --quick`):
+
+<p align="center"><img src="docs/images/sim_pass_terminal.png" width="620" alt="All testbenches passing"></p>
+
 ## Waveforms
 
-<!-- Screenshots: see docs/images/README.md for the list and filenames -->
-| Overview | MUL (10-cycle) |
-|---|---|
-| ![](docs/images/waveform_overview.png) | ![](docs/images/waveform_mul.png) |
-| **DIV and divide-by-zero** | **Flags** |
-| ![](docs/images/waveform_div.png) | ![](docs/images/waveform_flags.png) |
+Generated from `sim/waveforms/tb_alu_top.vcd`.
+
+**Overview:** reset, then back-to-back single-cycle operations
+![Waveform overview](docs/images/waveform_overview.png)
+
+**Signed MUL** (FD × 05 = FFF1, i.e. −3 × 5 = −15): PREP → 8 × ITER → FINISH, 10 cycles
+![MUL waveform](docs/images/waveform_mul.png)
+
+**DIV** (64 / 05 → quotient 14, remainder 00)
+![DIV waveform](docs/images/waveform_div.png)
+
+**Divide by zero:** `divide_by_zero` is set after 2 cycles
+![Divide-by-zero waveform](docs/images/waveform_div_by_zero.png)
+
+**Flags:** signed ADD 7F + 01 = 80 sets overflow and negative
+![Flags waveform](docs/images/waveform_flags.png)
 
 ## Physical design views
 
-| Floorplan + PDN | Placement | Clock tree | Routing |
-|---|---|---|---|
-| ![](docs/images/floorplan.png) | ![](docs/images/placement.png) | ![](docs/images/cts.png) | ![](docs/images/routing.png) |
+| Floorplan + power grid | Placement |
+|---|---|
+| ![Floorplan](docs/images/floorplan.png) | ![Placement](docs/images/placement.png) |
+| **Clock tree** | **Routing** |
+| ![Clock tree](docs/images/cts.png) | ![Routing](docs/images/routing.png) |
+
+**Close-up of the GDS** (sky130 layers in KLayout: standard cells, local interconnect, metal 1–2 and the power straps)
+![KLayout zoom](docs/images/layout_klayout_zoom.png)
 
 ## Author
 
