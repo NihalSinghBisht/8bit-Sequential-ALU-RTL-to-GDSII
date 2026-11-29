@@ -1,0 +1,8 @@
+# GitHub language bar: count only the HDL sources (RTL + testbenches)
+* linguist-detectable=false
+*.v  linguist-detectable=true
+*.vh linguist-detectable=true
+*.sv linguist-detectable=true
+
+# Tool-generated gate-level netlists are not hand-written code
+synthesis/netlist/*.v linguist-generated=true
