@@ -1,6 +1,5 @@
 # 8-bit Sequential ALU — RTL to GDSII
 
-![RTL simulation](https://github.com/NihalSinghBisht/8bit-sequential-alu-rtl-to-gdsii/actions/workflows/sim.yml/badge.svg)
 
 An 8-bit multi-cycle ALU in Verilog-2001, verified with self-checking testbenches and implemented from RTL to GDSII on the **SkyWater SKY130** open PDK using an open-source flow (Icarus · Verilator · Yosys · OpenSTA · LibreLane/OpenROAD · Magic · KLayout · Netgen).
 
