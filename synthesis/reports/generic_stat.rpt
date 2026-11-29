@@ -1,0 +1,205 @@
+
+12. Printing statistics.
+
+=== alu_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       27 wires
+       74 wire bits
+       27 public wires
+       74 public wire bits
+       18 ports
+       65 port bits
+        2 submodules
+        1   alu_control
+        1   alu_datapath
+
+=== alu_datapath ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      231 wires
+      375 wire bits
+       50 public wires
+      194 public wire bits
+       22 ports
+       55 port bits
+      264 cells
+       11   $_ANDNOT_
+       72   $_AND_
+       33   $_MUX_
+       56   $_NAND_
+       23   $_NOR_
+        4   $_NOT_
+        9   $_ORNOT_
+       12   $_OR_
+       44   $_SDFFE_PP0P_
+        5 submodules
+        1   $paramod$7ee4d77917a6fb69c981d609e6c687d2394a5aed\alu_muldiv
+        1   $paramod\alu_addsub\W=s32'00000000000000000000000000001000
+        1   alu_flags
+        1   alu_logic
+        1   alu_shifter
+
+=== alu_control ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       35 wires
+       37 wire bits
+       15 public wires
+       17 public wire bits
+       14 ports
+       14 port bits
+       30 cells
+        2   $_ANDNOT_
+        4   $_AND_
+        7   $_NAND_
+        3   $_NOR_
+        2   $_NOT_
+        4   $_ORNOT_
+        4   $_OR_
+        4   $_SDFF_PP0_
+
+=== alu_flags ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       66 wires
+       85 wire bits
+       13 public wires
+       32 public wire bits
+       13 ports
+       32 port bits
+       58 cells
+        7   $_ANDNOT_
+       19   $_AND_
+        1   $_MUX_
+       16   $_NAND_
+       12   $_NOR_
+        1   $_NOT_
+        2   $_OR_
+
+=== $paramod\alu_addsub\W=s32'00000000000000000000000000001000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+       73 wire bits
+        7 public wires
+       36 public wire bits
+        6 ports
+       27 port bits
+       47 cells
+        1   $_ANDNOT_
+        1   $_AND_
+        2   $_MUX_
+       18   $_NAND_
+        2   $_NOR_
+        1   $_OR_
+        2   $_XNOR_
+       20   $_XOR_
+
+=== alu_shifter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      215 wires
+      243 wire bits
+        6 public wires
+       34 public wire bits
+        5 ports
+       25 port bits
+      218 cells
+        9   $_ANDNOT_
+       50   $_AND_
+       63   $_MUX_
+       71   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+       15   $_ORNOT_
+        7   $_OR_
+
+=== alu_logic ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      118 wires
+      143 wire bits
+        4 public wires
+       29 public wire bits
+        4 ports
+       29 port bits
+      122 cells
+        6   $_ANDNOT_
+       21   $_AND_
+       11   $_MUX_
+       39   $_NAND_
+        1   $_NOR_
+        1   $_ORNOT_
+       39   $_OR_
+        4   $_XNOR_
+
+=== $paramod$7ee4d77917a6fb69c981d609e6c687d2394a5aed\alu_muldiv ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      164 wires
+      305 wire bits
+       29 public wires
+      152 public wire bits
+       17 ports
+       81 port bits
+      234 cells
+       26   $_AND_
+       85   $_MUX_
+       22   $_NAND_
+       17   $_NOT_
+        4   $_ORNOT_
+       15   $_OR_
+       29   $_SDFFE_PP0P_
+       20   $_XNOR_
+       16   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      973 alu_top
+       30 alu_control
+      264 alu_datapath
+      234   $paramod$7ee4d77917a6fb69c981d609e6c687d2394a5aed\alu_muldiv
+       47   $paramod\alu_addsub\W=s32'00000000000000000000000000001000
+       58   alu_flags
+      122   alu_logic
+      218   alu_shifter
+
+        +----------Count including submodules.
+        | 
+      900 wires
+     1335 wire bits
+      151 public wires
+      568 public wire bits
+       99 ports
+      328 port bits
+        - memories
+        - memory bits
+        - processes
+      973 cells
+       36   $_ANDNOT_
+      193   $_AND_
+      195   $_MUX_
+      229   $_NAND_
+       43   $_NOR_
+       25   $_NOT_
+       33   $_ORNOT_
+       80   $_OR_
+       73   $_SDFFE_PP0P_
+        4   $_SDFF_PP0_
+       26   $_XNOR_
+       36   $_XOR_
+        2 submodules
+        1   alu_control
+        1   alu_datapath
+

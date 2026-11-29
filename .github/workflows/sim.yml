@@ -1,0 +1,17 @@
+name: RTL simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog, Verilator, Yosys
+        run: sudo apt-get update && sudo apt-get install -y iverilog verilator yosys
+      - name: Lint (Verilator + Yosys)
+        run: verification/lint/lint.sh
+      - name: All testbenches
+        run: scripts/run_all_tests.sh --quick

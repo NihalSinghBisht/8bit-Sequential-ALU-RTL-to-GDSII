@@ -12,7 +12,7 @@ mkdir -p sim/logs
 
 echo ">> verilator --lint-only on alu_top"
 set +e
-verilator --lint-only -Wall --top-module alu_top -f rtl/filelist.f \
+verilator --lint-only -Wall --top-module alu_top verification/lint/waivers.vlt -f rtl/filelist.f \
     > sim/logs/verilator_lint.log 2>&1
 status=$?
 set -e

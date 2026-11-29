@@ -17,9 +17,9 @@ OUT=verification/reports
 mkdir -p "$OUT"
 
 echo ">> [1/2] Verilator lint"
-verilator --lint-only -Wall --top-module alu_top -f rtl/filelist.f \
+verilator --lint-only -Wall --top-module alu_top verification/lint/waivers.vlt -f rtl/filelist.f \
     > "$OUT/verilator_lint.log" 2>&1 || true
-if [ -s "$OUT/verilator_lint.log" ]; then
+if grep -qE "%(Warning|Error)" "$OUT/verilator_lint.log"; then
     echo "   warnings found, see $OUT/verilator_lint.log"
 else
     echo "   clean"

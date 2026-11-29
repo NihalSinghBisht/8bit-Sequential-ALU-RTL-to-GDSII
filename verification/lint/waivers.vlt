@@ -1,0 +1,10 @@
+`verilator_config
+// Reviewed, intentional warnings. Each waiver is scoped to one file.
+
+// alu_defs.vh is `include'd inside every module, so each module gets the full
+// opcode/state table but uses only part of it.
+lint_off -rule UNUSEDPARAM -file "*rtl/include/alu_defs.vh"
+
+// Rotates shift a doubled 16-bit copy of the operand and keep one 8-bit window.
+lint_off -rule UNUSEDSIGNAL -file "*rtl/datapath/alu_shifter.v" -match "*rol16*"
+lint_off -rule UNUSEDSIGNAL -file "*rtl/datapath/alu_shifter.v" -match "*ror16*"

@@ -1,5 +1,7 @@
 # 8-bit Sequential ALU — RTL to GDSII
 
+![RTL simulation](https://github.com/NihalSinghBisht/8bit-sequential-alu-rtl-to-gdsii/actions/workflows/sim.yml/badge.svg)
+
 An 8-bit multi-cycle ALU in Verilog-2001, verified with self-checking testbenches and implemented from RTL to GDSII on the **SkyWater SKY130** open PDK using an open-source flow (Icarus · Verilator · Yosys · OpenSTA · LibreLane/OpenROAD · Magic · KLayout · Netgen).
 
 **Design in one line:** 18 instructions (arithmetic, logic, shift/rotate), an iterative shift-and-add multiplier and restoring divider sharing a **single 8-bit adder**, a 5-state FSM, a `start / busy / done` handshake and Z/C/N/V/DBZ flags.
@@ -36,12 +38,13 @@ constraints/
   alu.sdc                    ASIC timing constraints (OpenSTA / LibreLane)
   alu_top.xdc                FPGA constraints (Vivado)
 sim/        iverilog/run_sim.sh, verilator/run_lint.sh, logs/, waveforms/
-verification/lint/lint.sh    Verilator + Yosys structural checks
+verification/lint/          lint.sh (Verilator + Yosys structural checks), waivers.vlt
 synthesis/  scripts/synthesis.ys (generic), scripts/run_synth.sh (sky130), netlist/, reports/
 sta/        scripts/run_sta.sh + sta.tcl (pre-layout OpenSTA), reports/
 physical_design/
   config/config.json         LibreLane configuration
   scripts/run_flow.sh        run the flow, collect outputs, open KLayout / OpenROAD GUI
+  scripts/render_gds.py      headless KLayout render of the GDS to PNG
   gds/ def/ odb/ spef/ lef/ lib/ reports/   collected final views
 scripts/    check_tools.sh, run_all_tests.sh, clean.sh, vivado/ (Vivado + xsim scripts)
 docs/       specification, architecture, decisions, verification plan, PD flow + results
@@ -76,6 +79,8 @@ physical_design/scripts/run_flow.sh klayout # view the GDS
 physical_design/scripts/run_flow.sh openroad
 ```
 
+> LibreLane note: run the flow from a path **without spaces** (Yosys splits paths on spaces), and `unset VERILATOR_ROOT` if you also have oss-cad-suite on your PATH.
+
 Steps 3–5 need the sky130 PDK. LibreLane downloads it on its first run, or you can set `PDK_ROOT` (e.g. `~/.ciel`) yourself.
 
 Vivado users: see `scripts/vivado/` (`vivado -mode batch -source scripts/vivado/vivado_sim.tcl`).
@@ -99,18 +104,49 @@ PASS  #9  MUL  u a=05 b=05 -> res=0019 ZCNV=0000 dbz=0 ill=0 lat=10
 
 The system test ends with `RESULT : ALL TESTS PASSED`; unit tests end with `... 0 failed => PASS`.
 
+## Results (sky130A, 10 ns clock)
+
+| | |
+|---|---|
+| Standard cells | 1,250 (77 flip-flops), 10,541 µm² cell area |
+| Die | 152.9 µm × 163.6 µm, 52.6 % utilization |
+| Timing, typical corner | setup slack **+4.32 ns** (fmax ≈ 176 MHz), hold +0.35 ns |
+| Timing, slow corner (ss, 100 °C, 1.60 V) | setup slack −0.94 ns (fmax ≈ 91 MHz) |
+| Power, typical corner | 1.39 mW |
+| DRC (Magic + KLayout) / LVS / antenna | **0 / clean / 0** |
+
+Full breakdown: [`docs/physical_design/physical_design_results.md`](docs/physical_design/physical_design_results.md).
+
+<p align="center"><img src="docs/images/layout_klayout.png" width="480" alt="Final GDSII layout of alu_top in KLayout"></p>
+
 ## Status
 
 | Stage | Tool | Status |
 |---|---|---|
 | RTL design | Verilog-2001 | ✅ done |
-| Simulation | Icarus Verilog / Vivado xsim | ✅ all testbenches pass |
-| Lint | Verilator, Yosys | ⏳ |
-| Synthesis | Yosys + ABC (sky130_fd_sc_hd) | ⏳ |
-| Pre-layout STA | OpenSTA | ⏳ |
-| Floorplan → Route | LibreLane / OpenROAD | ⏳ |
-| Signoff (STA, DRC, LVS) | OpenROAD, Magic, KLayout, Netgen | ⏳ |
-| GDSII | Magic / KLayout | ⏳ |
+| Simulation | Icarus Verilog / Vivado xsim | ✅ 4 testbenches pass (1,161/1,161 system checks) |
+| Lint | Verilator `-Wall`, Yosys `check -assert` | ✅ clean (reviewed waivers in `verification/lint/waivers.vlt`) |
+| Synthesis | Yosys + ABC (sky130_fd_sc_hd) | ✅ |
+| Floorplan → CTS → Route | LibreLane 3 / OpenROAD | ✅ |
+| Signoff STA (9 corners) | OpenSTA | ✅ tt/ff meet 100 MHz · ⚠️ ss misses by 0.94 ns |
+| DRC / LVS / antenna | Magic, KLayout, Netgen | ✅ 0 / match / 0 |
+| GDSII | Magic / KLayout | ✅ `physical_design/gds/alu_top.gds` |
 
-Results are recorded in [`docs/physical_design/physical_design_results.md`](docs/physical_design/physical_design_results.md).
+## Waveforms
 
+<!-- Screenshots: see docs/images/README.md for the list and filenames -->
+| Overview | MUL (10-cycle) |
+|---|---|
+| ![](docs/images/waveform_overview.png) | ![](docs/images/waveform_mul.png) |
+| **DIV and divide-by-zero** | **Flags** |
+| ![](docs/images/waveform_div.png) | ![](docs/images/waveform_flags.png) |
+
+## Physical design views
+
+| Floorplan + PDN | Placement | Clock tree | Routing |
+|---|---|---|---|
+| ![](docs/images/floorplan.png) | ![](docs/images/placement.png) | ![](docs/images/cts.png) | ![](docs/images/routing.png) |
+
+## Author
+
+Nihal Singh Bisht
