@@ -65,19 +65,19 @@ Full breakdown: [`docs/physical_design/physical_design_results.md`](docs/physica
 Generated from `sim/waveforms/tb_alu_top.vcd`.
 
 **Overview:** reset, then back-to-back single-cycle operations
-![Waveform overview](docs/images/waveform_overview.png)
+
 
 **Signed MUL** (FD × 05 = FFF1, i.e. −3 × 5 = −15): PREP → 8 × ITER → FINISH, 10 cycles
-![MUL waveform](docs/images/waveform_mul.png)
+
 
 **DIV** (64 / 05 → quotient 14, remainder 00)
-![DIV waveform](docs/images/waveform_div.png)
+
 
 **Divide by zero:** `divide_by_zero` is set after 2 cycles
-![Divide-by-zero waveform](docs/images/waveform_div_by_zero.png)
+
 
 **Flags:** signed ADD 7F + 01 = 80 sets overflow and negative
-![Flags waveform](docs/images/waveform_flags.png)
+
 
 ## Physical design views
 
@@ -90,6 +90,3 @@ Generated from `sim/waveforms/tb_alu_top.vcd`.
 **Close-up of the GDS** (sky130 layers in KLayout: standard cells, local interconnect, metal 1–2 and the power straps)
 ![KLayout zoom](docs/images/layout_klayout_zoom.png)
 
-## Author
-
-Nihal Singh Bisht
