@@ -62,7 +62,7 @@ Full breakdown: [`docs/physical_design/physical_design_results.md`](docs/physica
 
 ## Waveforms
 
-Generated from `sim/waveforms/tb_alu_top.vcd`.
+- ! tbu 
 
 **Overview:** reset, then back-to-back single-cycle operations
 
